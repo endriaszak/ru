@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruye My Love ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffb6c1;
+  font-family: 'Poppins', sans-serif;
+  transition: background 1.5s ease;
+}
+
+/* FIRST PAGE */
+#start {
+  text-align: center;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: 5rem;
+  color: #ff0055;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 1.3rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  background: #ff3366;
+  color: white;
+}
+
+#no {
+  position: absolute;
+}
+
+/* SLIDER PAGE */
+#sliderPage {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+/* HEADING */
+#loveText {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-family: 'Great Vibes', cursive;
+  font-size: 6rem;
+  color: white;
+  z-index: 10;
+  transition: transform 0.4s ease, text-shadow 0.4s ease;
+}
+
+#loveText:hover {
+  transform: scale(1.15);
+  text-shadow: 
+    -2px -2px 0 #1b181a,
+     2px -2px 0 #ff0077,
+    -2px  2px 0 #ff0077,
+     2px  2px 0 #ff0077;
+}
+
+/* SLIDER */
+.slider {
+  display: flex;
+  height: 100%;
+  width: 1500%;
+  transition: transform 2s ease;
+}
+
+.slide {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.slide img {
+  max-width: 85%;
+  max-height: 75%;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0,0,0,0.4);
+}
+
+/* FIREWORKS */
+.firework {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: transparent;
+  border-radius: 50%;
+  animation: explode 1.5s infinite;
+}
+
+@keyframes explode {
+  0% { box-shadow: none; }
+  100% {
+    box-shadow:
+      0 0 20px red,
+      20px 20px yellow,
+      -20px -20px cyan,
+      20px -20px magenta,
+      -20px 20px lime;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="start">
+  <h1>Ruye My Love❤️</h1>
+  <p>Will you be my Valentine?</p>
+  <button onclick="startLove()">Yes</button>
+  <button id="no">No</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="sliderPage">
+  <div id="loveText">I love you more and most 😊</div>
+  <div class="slider" id="slider"></div>
+</div>
+
+<script>
+/* NO BUTTON MOVES FOREVER */
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+  noBtn.style.left = Math.random() * 80 + "vw";
+  noBtn.style.top = Math.random() * 80 + "vh";
+});
+
+/* START SLIDER */
+function startLove() {
+  document.getElementById("start").style.display = "none";
+  document.getElementById("sliderPage").style.display = "block";
+}
+
+/* LOAD 15 IMAGES */
+const slider = document.getElementById("slider");
+for (let i = 1; i <= 15; i++) {
+  slider.innerHTML += `
+    <div class="slide">
+<img src="img/${i}.jpg">
+    </div>`;
+}
+
+/* SLIDE + COLOR CHANGE */
+let index = 0;
+const colors = ["#ff5f9e","#8a2be2","#ff4500","#00bcd4","#ff1493"];
+
+setInterval(() => {
+  index = (index + 1) % 15;
+  slider.style.transform = `translateX(-${index * 100}vw)`;
+  document.body.style.background = colors[Math.floor(Math.random() * colors.length)];
+  createFirework();
+}, 2000);
+
+/* FIREWORKS */
+function createFirework() {
+  const f = document.createElement("div");
+  f.className = "firework";
+  f.style.left = Math.random() * 100 + "vw";
+  f.style.top = Math.random() * 100 + "vh";
+  document.body.appendChild(f);
+  setTimeout(() => f.remove(), 1500);
+}
+</script>
+
+</body>
+</html>
